@@ -1,0 +1,5 @@
+{:team/id :code-swat
+ :team/title "Code SWAT review"
+ :team/rule :supermajority
+ :team/rounds 2
+ :team/members [:architect :tester :security :operator]}

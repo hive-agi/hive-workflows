@@ -1,0 +1,5 @@
+{:team/id :doc-review
+ :team/title "Document review"
+ :team/rule :weighted
+ :team/rounds 2
+ :team/members [:editor :product :skeptic]}

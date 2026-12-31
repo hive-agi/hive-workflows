@@ -1,0 +1,9 @@
+{:addon/id           "hive.workflows.goal"
+ :addon/kind         :library
+ :addon/type         :native
+ :addon/init-ns      "hive-workflows.goal-addon"
+ :addon/init-fn      "addon-ctor"
+ :addon/capabilities #{:workflow-goal}
+ :addon/description  "Contributes swarm goal-plan/goal-run/goal-schema — goal-directed workflow synthesis + execution against live agents — into the hive-mcp swarm tool via contribute-commands! (zero core edit)"
+ :addon/maturity :beta
+ :addon/trust-class :foss}

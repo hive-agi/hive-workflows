@@ -1,0 +1,6 @@
+{:conforming :ok,
+ :extra-key :ok,
+ :missing-key :vocab/invalid-args,
+ :nil-args :vocab/invalid-args,
+ :not-a-map :vocab/invalid-args,
+ :wrong-type :vocab/invalid-args}

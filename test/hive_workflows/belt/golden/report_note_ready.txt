@@ -1,0 +1,29 @@
+# Belt report: Implement smoke.calc/clamp so bb test passes
+
+- card: 20260913211739-3f46e57b
+- run: belt-0001
+- verdict: ready-for-review
+- worker: venice / deepseek-v4-flash
+- repo: /home/me/PP/belt-smoke
+- branch: belt/20260913211739-3f46e57b (base 13f0282)
+- worktree: /home/me/.cache/hive-belt/worktrees/belt-smoke/20260913211739-3f46e57b
+- commits: 1
+- verification: `bb test` exit 0
+
+## Diffstat
+```
+src/smoke/calc.clj | 2 +-
+ 1 file changed
+```
+
+## Verification output (tail)
+```
+Ran 3 tests containing 3 assertions.
+0 failures, 0 errors.
+```
+
+## Worker's own report (unverified)
+Changed calc.clj. 0 failures, 0 errors. sha 4b181a2
+
+## Review
+Approve merges `belt/20260913211739-3f46e57b` into the base; reject sends the card back to todo with feedback.

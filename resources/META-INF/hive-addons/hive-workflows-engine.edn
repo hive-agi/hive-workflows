@@ -1,0 +1,9 @@
+{:addon/id           "hive.workflows.engine"
+ :addon/kind         :library
+ :addon/type         :native
+ :addon/init-ns      "hive-workflows.engine-addon"
+ :addon/init-fn      "addon-ctor"
+ :addon/capabilities #{:workflow-engine}
+ :addon/description  "Installs the CombinatorWorkflowEngine into the host's active-engine slot. OPT-IN: off unless config.edn [:workflows :engine] is :combinator or HIVE_WORKFLOW_ENGINE=combinator. Restores the displaced engine on shutdown."
+ :addon/maturity :experimental
+ :addon/trust-class :foss}

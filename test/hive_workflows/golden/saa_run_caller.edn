@@ -1,0 +1,49 @@
+{:blank-task
+ {:ok? false,
+  :error :saa.run/missing-params,
+  :missing ["task"],
+  :started? nil,
+  :emitted []},
+ :defaults
+ {:ok? true,
+  :error nil,
+  :missing nil,
+  :started? true,
+  :emitted
+  [[:saa/run-workflow
+    {:task "plan it",
+     :agent-id "thinker-1",
+     :directory "/p",
+     :store-plan? true,
+     :execution-mode :forge}]]},
+ :explicit-mode
+ {:ok? true,
+  :error nil,
+  :missing nil,
+  :started? true,
+  :emitted
+  [[:saa/run-workflow
+    {:task "plan it",
+     :agent-id "thinker-1",
+     :directory "/p",
+     :store-plan? false,
+     :execution-mode :dag-wave,
+     :run-id "r1"}]]},
+ :missing-all
+ {:ok? false,
+  :error :saa.run/missing-params,
+  :missing ["task" "agent_id" "directory"],
+  :started? nil,
+  :emitted []},
+ :string-store
+ {:ok? true,
+  :error nil,
+  :missing nil,
+  :started? true,
+  :emitted
+  [[:saa/run-workflow
+    {:task "plan it",
+     :agent-id "thinker-1",
+     :directory "/p",
+     :store-plan? true,
+     :execution-mode :forge}]]}}

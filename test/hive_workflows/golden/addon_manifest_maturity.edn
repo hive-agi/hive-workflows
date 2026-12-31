@@ -1,0 +1,7 @@
+{:absent :missing,
+ :alpha :rejected,
+ :beta :accepted,
+ :dormant :accepted,
+ :experimental :accepted,
+ :stable :accepted,
+ :string :rejected}

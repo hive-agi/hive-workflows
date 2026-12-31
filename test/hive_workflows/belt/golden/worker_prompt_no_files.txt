@@ -1,0 +1,27 @@
+# Implement smoke.calc/clamp so bb test passes (card 20260913211739-3f46e57b)
+
+You are a software engineer finishing ONE kanban card, alone, inside an isolated git worktree.
+
+## Card
+Implement smoke.calc/clamp so bb test passes
+id: 20260913211739-3f46e57b
+
+## Workspace
+- Working directory: /home/me/.cache/hive-belt/worktrees/belt-smoke/20260913211739-3f46e57b
+- It is a git worktree on branch `belt/20260913211739-3f46e57b`. Commit there.
+- Start EVERY shell command with `cd /home/me/.cache/hive-belt/worktrees/belt-smoke/20260913211739-3f46e57b && `.
+- Read and write files only under /home/me/.cache/hive-belt/worktrees/belt-smoke/20260913211739-3f46e57b (use absolute paths).
+- Never run: git push, git checkout/switch to another branch, git reset --hard, git rebase, git branch -D, rm -rf outside the worktree.
+
+## Task
+File src/smoke/calc.clj has (defn clamp [lo hi x]) that throws.
+Replace the body so it returns x clamped into [lo hi].
+
+## Definition of done
+1. Implement the task with the smallest change that satisfies it. Follow the code style around you.
+2. Run the verification command and make it pass:
+   cd /home/me/.cache/hive-belt/worktrees/belt-smoke/20260913211739-3f46e57b && bb test
+3. Commit everything on the current branch, leaving no uncommitted changes:
+   cd /home/me/.cache/hive-belt/worktrees/belt-smoke/20260913211739-3f46e57b && git add -A && git commit -m "<type>: <summary>"
+4. Reply with a short report: the files you changed, the last lines of the verification output, and the commit sha.
+   If you could not finish, say exactly what blocked you. Never claim a success you did not observe.

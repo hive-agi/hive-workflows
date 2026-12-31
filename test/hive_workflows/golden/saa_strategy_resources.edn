@@ -1,0 +1,7 @@
+{:default {:error nil :run-count 1 :dispatch :host-dispatch :store :host-store :host-marker :present :task "SAA task" :port-leaked? false}
+ :override {:error nil :run-count 1 :dispatch :override-dispatch :store :host-store :host-marker :present :task "SAA task" :port-leaked? false}
+ :missing {:error :wf/saa-resources-provider-absent :run-count 0 :dispatch nil :store nil :host-marker nil :task nil :port-leaked? false}
+ :optional-store {:error nil :run-count 1 :dispatch :host-dispatch :store nil :host-marker :present :task "SAA task" :port-leaked? false}
+ :required-store-missing {:error :wf/saa-resources-invalid :run-count 0 :dispatch nil :store nil :host-marker nil :task nil :port-leaked? false}
+ :nil-dispatch {:error :wf/saa-resources-invalid :run-count 0 :dispatch nil :store nil :host-marker nil :task nil :port-leaked? false}
+ :invalid-dispatch {:error :wf/saa-resources-invalid :run-count 0 :dispatch nil :store nil :host-marker nil :task nil :port-leaked? false}}

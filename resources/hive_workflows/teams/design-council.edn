@@ -1,0 +1,6 @@
+{:team/id :design-council
+ :team/title "Design council"
+ :team/rule :majority
+ :team/rounds 2
+ :team/min-rounds 2
+ :team/members [:architect :product :security :operator :skeptic]}

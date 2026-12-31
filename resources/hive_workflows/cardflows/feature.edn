@@ -1,0 +1,46 @@
+{:flow/type     :feature
+ :flow/version  1
+ :flow/title    "Feature card"
+ :flow/match    {:tags ["feature"] :task-type "kanban"}
+ :flow/card     {:move {:plan :inprogress :implement :inprogress :review :inreview :land :done}
+                 :requires [] :establishes ["tests-green" "review-panel"]}
+ :flow/artifacts {:plan "plans/{card-id}-plan.md"}
+ :flow/agents   {:plan      {:profile/ref :frontier-planner}
+                 :implement {:profile/ref :cheap-builder}
+                 :review    {:profile/ref :reviewer}}
+ :flow/limits   {:max-lings 8 :max-budget-usd 40}
+ :flow/steps
+ [{:step/id :plan :step/phase :plan
+   :step/team {:size 1 :strategy :wave/replicate :roles [:planner]
+               :providers [{:profile/ref :frontier-planner}]}
+   :step/context :fresh :step/action {:action/kind :team-dispatch}
+   :step/out {:claim "plan/{card-id}.md"}}
+
+  {:step/id :implement :step/phase :implement :step/needs [:plan]
+   :step/team {:size 3 :strategy :wave/spread :roles [:builder]
+               :providers [{:profile/ref :cheap-builder :count 3}]
+               :fan-in {:fan-in/kind :collect-all}}
+   :step/context :fresh
+   :step/action {:action/kind :belt-run
+                 :job/template {:job/repo "{card.repo}" :job/verify "{card.verify}"}}
+   :step/out {:keys ["team/implement/<member>"]}}
+
+  {:step/id :review :step/phase :review :step/needs [:implement]
+   :step/team {:size 2 :strategy :wave/zip :roles [:reviewer :adversary]
+               :providers [{:profile/ref :reviewer} {:profile/ref :adversary}]
+               :fan-in {:fan-in/kind :consensus :fan-in/quorum :unanimous
+                        :fan-in/signal :agora
+                        :fan-in/verdict-tags {:ship "verdict:ship" :no-ship "verdict:no-ship"}}}
+   :step/context :fresh :step/action {:action/kind :team-dispatch}
+   :step/out {:claim "review/{card-id}.md"}}
+
+  {:step/id :gate :step/needs [:review]
+   :step/gate {:gate/kind :human
+               :gate/ports {:approved :land :rejected :implement :timeout :hold}
+               :gate/question "Review panel says {review.verdict}. Approve to land {card-id}?"
+               :gate/approvers {:roles [:operator]} :gate/policy :any
+               :gate/timeout-ms 604800000 :gate/notify {:channel :inbox}}}
+
+  {:step/id :land :step/needs [:gate]
+   :step/action {:action/kind :belt-land :auto {:max-files 10 :max-dependents 20}}
+   :step/out {:claim "land/{card-id}.md"}}]}

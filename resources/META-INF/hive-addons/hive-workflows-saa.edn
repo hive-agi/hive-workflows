@@ -1,0 +1,9 @@
+{:addon/id           "hive.workflows.saa"
+ :addon/kind         :library
+ :addon/type         :native
+ :addon/init-ns      "hive-workflows.saa-addon"
+ :addon/init-fn      "addon-ctor"
+ :addon/capabilities #{:saa-act}
+ :addon/description  "Contributes the SAA plan-store (type=plan memory + plan-to-kanban) and the :forge dispatch mode (plan_id-scoped forge survey, then strike) through saa hooks over the host :tools/invoke port"
+ :addon/maturity :beta
+ :addon/trust-class :foss}

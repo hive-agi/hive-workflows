@@ -1,0 +1,9 @@
+{:addon/id           "hive.workflows.progress"
+ :addon/kind         :library
+ :addon/type         :native
+ :addon/init-ns      "hive-workflows.progress-addon"
+ :addon/init-fn      "addon-ctor"
+ :addon/capabilities #{:progress}
+ :addon/description  "Wires hive-spi.workflow.progress to the hive-mcp WebSocket + taps subagent transcripts"
+ :addon/maturity :beta
+ :addon/trust-class :foss}

@@ -1,0 +1,4 @@
+;; clj-kondo config exported by hive-workflows.
+{:hooks
+ {:analyze-call
+  {hive-workflows.ir/defworkflow hive-workflows.hooks.ir/defworkflow}}}

@@ -1,0 +1,9 @@
+{:addon/id           "hive.workflows.strategy"
+ :addon/kind         :library
+ :addon/type         :native
+ :addon/init-ns      "hive-workflows.strategy-addon"
+ :addon/init-fn      "addon-ctor"
+ :addon/capabilities #{:workflow-method}
+ :addon/description  "Contributes :method dispatch strategies (dag-wave/saa/forge-belt) + the :method/:default-method plan fields to the hive-mcp strategy + plan-field registries"
+ :addon/maturity :beta
+ :addon/trust-class :foss}

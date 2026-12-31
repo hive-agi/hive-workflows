@@ -1,0 +1,31 @@
+{:lib      io.github.hive-agi/hive-workflows
+ :minor    1
+ ;; The name must equal the SPDX id in the source headers verbatim: hive-build's
+ ;; :spdx-matches-declaration rule compares the two strings.
+ :license  {:name "LicenseRef-MITNC-1.1" :url "https://github.com/the-shop/mitnc/blob/v1.1/LICENSE"}
+ :scm-url  "https://github.com/hive-agi/hive-workflows"
+ :aot/package-protocols [hive-addon.protocol/IAddon]
+ ;; :arglists is NOT elided, for the reason recorded in hive-agent's
+ ;; version.edn: dropping it removes the primitive hints the compiler infers
+ ;; from and fails AOT on some dependency graphs.
+ :aot/elide-meta [:doc :file :line :added]
+ ;; Interfaces the AOT classes link against but do not ship, because the
+ ;; dependency that owns each one ships it as a compiled class: the
+ ;; hive-contracts 0.2.6 jar and the hive-spi 1.4.18 jar both carry these
+ ;; .class entries, so they resolve on the declared classpath and the jar
+ ;; must not carry a second copy. Only a dependency that ships no class for
+ ;; its protocol (hive-addon, a source jar) is packaged instead, above.
+ ;; IWorkflowPersistence is extended by engine and run_store. The build's
+ ;; verify-load step requires every packaged namespace in a fresh JVM on the
+ ;; declared classpath, which is what proves each allowance resolves.
+ :aot/allow-foreign-classes ["hive-contracts.workflow.facts.IFactSource"
+                             "hive-contracts.workflow.planner.IGoalPlanner"
+                             "hive-contracts.workflow.ports.IEffectHandler"
+                             "hive-contracts.workflow.ports.IIntrospectable"
+                             "hive-contracts.workflow.ports.IPlanCompiler"
+                             "hive-contracts.workflow.ports.IWorkflowStore"
+                             "hive-spi.workflow.engine.IWorkflowEngine"
+                             "hive-spi.workflow.engine.IWorkflowPersistence"
+                             "hive-spi.workflow.strategy.IDispatchStrategy"]
+ :aot/strict-foreign-classes true
+ :src-dirs ["src" "resources"] :publish  :clojars}

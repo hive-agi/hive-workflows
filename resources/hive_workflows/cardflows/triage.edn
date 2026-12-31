@@ -1,0 +1,23 @@
+{:flow/type     :triage
+ :flow/version  1
+ :flow/title    "Triage card"
+ :flow/match    {:tags ["triage"]}
+ :flow/agents   {:triage {:profile/ref :frontier-planner}}
+ :flow/limits   {:max-lings 2 :max-budget-usd 8}
+ :flow/triggers
+ [{:trigger/id   :weekday-triage
+   :trigger/kind :cron
+   :trigger/cron "0 9 * * 1-5"
+   :trigger/tz   "America/Fortaleza"
+   :trigger/card {:title "Triage the open queue {date}"
+                  :description "Read the open todos of {project}; group, prioritise, file child cards."
+                  :tags ["triage" "cron"] :priority "high"
+                  :workflow/type :triage}
+   :trigger/dedup {:key "triage:{date}"}
+   :trigger/limit {:max-concurrent 1 :on-miss :skip}}]
+ :flow/steps
+ [{:step/id :triage :step/phase :triage
+   :step/team {:size 1 :strategy :wave/replicate :roles [:triage]
+               :providers [{:profile/ref :frontier-planner}]}
+   :step/action {:action/kind :team-dispatch}
+   :step/out {:claim "team/triage"}}]}

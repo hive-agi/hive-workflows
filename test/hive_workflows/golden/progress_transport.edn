@@ -1,0 +1,6 @@
+{:default :auto,
+ :environment :ws,
+ :invalid-environment :auto,
+ :invalid-operator :nats,
+ :operator :fanout,
+ :operator-string :nats}

@@ -1,0 +1,14 @@
+# Belt report: Implement smoke.calc/clamp so bb test passes
+
+- card: 20260913211739-3f46e57b
+- run: belt-0002
+- verdict: worker-failed
+- worker: venice
+- repo: /home/me/PP/belt-smoke
+- branch: belt/20260913211739-3f46e57b (base 13f0282)
+- worktree: /home/me/.cache/hive-belt/worktrees/belt-smoke/20260913211739-3f46e57b
+- commits: 0, worktree DIRTY
+- verification: `bb test` not run
+
+## Worker's own report (unverified)
+venice API error: 429

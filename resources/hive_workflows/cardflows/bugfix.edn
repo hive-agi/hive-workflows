@@ -1,0 +1,17 @@
+{:flow/type     :bugfix
+ :flow/version  1
+ :flow/title    "Bugfix card"
+ :flow/match    {:tags ["bugfix"]}
+ :flow/card     {:move {:fix :inreview} :establishes ["tests-green"]}
+ :flow/agents   {:fix {:profile/ref :cheap-builder}}
+ :flow/limits   {:max-lings 4 :max-budget-usd 12}
+ :flow/steps
+ [{:step/id :fix :step/phase :fix
+   :step/team {:size 1 :strategy :wave/replicate :roles [:builder]
+               :providers [{:profile/ref :cheap-builder
+                            :presets ["ling-worker" "malli-first"]}]}
+   :step/context :fresh
+   :step/action {:action/kind :belt-run
+                 :job/template {:job/repo "{card.repo}" :job/verify "{card.verify}"
+                                :job/tier :cheap}}
+   :step/out {:claim "team/fix"}}]}

@@ -1,0 +1,15 @@
+{:failure
+ {:failed? true,
+  :reported [],
+  :methods-left 0,
+  :fields-left #{:witness},
+  :retry-count 6,
+  :witness? true},
+ :success
+ {:failed? false,
+  :reported
+  [:saa :dag-wave :forge-belt :ling-wave :method :default-method],
+  :methods-left 4,
+  :fields-left #{:witness :method :default-method},
+  :retry-count nil,
+  :witness? true}}

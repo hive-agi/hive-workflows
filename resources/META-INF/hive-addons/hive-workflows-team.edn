@@ -1,0 +1,9 @@
+{:addon/id           "hive.workflows.team"
+ :addon/kind         :library
+ :addon/type         :native
+ :addon/init-ns      "hive-workflows.team-addon"
+ :addon/init-fn      "addon-ctor"
+ :addon/capabilities #{:workflow-team}
+ :addon/description  "Persona teams that deliberate and vote: each persona gathers its own memory and corpus lens, rounds of independent then informed ballots run as ling-wave members until the votes settle, the tally becomes a decision memory. Optional System One decision model (Jev-compatible, e.g. Rizzo Flow) types the votes or runs a straw poll. Contributes `workflow team deliberate|poll|status|teams|personas|persona-add|team-add`."
+ :addon/maturity :experimental
+ :addon/trust-class :foss}

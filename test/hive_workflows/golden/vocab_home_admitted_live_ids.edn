@@ -1,0 +1,4 @@
+{:admitted-gone #{:wf/x},
+ :admitted-live #{:wf/x},
+ :none-admitted #{},
+ :registry-empty #{}}

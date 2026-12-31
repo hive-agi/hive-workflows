@@ -1,0 +1,8 @@
+# Belt report: Implement smoke.calc/clamp so bb test passes
+
+- card: 20260913211739-3f46e57b
+- run: belt-0003
+- verdict: blocked
+- worker: venice / deepseek-v4-flash
+- repo: /home/me/PP/belt-smoke
+- blocked by: 20260913000000-aaaaaaaa

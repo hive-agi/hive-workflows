@@ -1,0 +1,9 @@
+{:addon/id           "hive.workflows.belt"
+ :addon/kind         :library
+ :addon/type         :native
+ :addon/init-ns      "hive-workflows.belt-addon"
+ :addon/init-fn      "addon-ctor"
+ :addon/capabilities #{:workflow-belt}
+ :addon/description  "Two-tier belt: cheap agentic lings work kanban cards in parallel, one git worktree per card, dispatched through the :method/ling-wave strategy; tier 1 re-verifies, reviews, merges or rejects. Contributes `workflow belt run|status|runs|queue|approve|reject|rerun`."
+ :addon/maturity :experimental
+ :addon/trust-class :foss}

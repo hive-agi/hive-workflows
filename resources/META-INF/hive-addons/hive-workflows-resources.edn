@@ -1,0 +1,9 @@
+{:addon/id           "hive.workflows.resources"
+ :addon/kind         :library
+ :addon/type         :native
+ :addon/init-ns      "hive-workflows.resource-addon"
+ :addon/init-fn      "addon-ctor"
+ :addon/capabilities #{:resources}
+ :addon/description  "Projects stored workflow ASTs and live verbs as read-only MCP resources"
+ :addon/maturity     :experimental
+ :addon/trust-class  :foss}

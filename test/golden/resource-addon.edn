@@ -1,0 +1,14 @@
+{:one
+ [{:uri "workflow://one",
+   :name "Workflow one",
+   :mimeType "application/edn"}
+  {:uri "verb://demo/scan",
+   :name "Verb demo/scan",
+   :mimeType "application/edn"}],
+ :two
+ [{:uri "workflow://two",
+   :name "Workflow two",
+   :mimeType "application/edn"}
+  {:uri "verb://demo/scan",
+   :name "Verb demo/scan",
+   :mimeType "application/edn"}]}

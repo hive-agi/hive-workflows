@@ -1,0 +1,5 @@
+{:project-id "hive-workflows"
+ :parent "hive"
+ :description "HWF2 workflow addon: composition root wiring hive-spi.workflow.progress (pure projector) to the hive-mcp WebSocket sink + subagent transcript tap. Self-registers via META-INF classpath discovery. Depends on hive-spi + hive-events only; reaches hive-mcp ws at runtime."
+ :language :clojure
+ :tags ["hive-workflows" "hwf2" "progress" "addon" "composition-root"] :carto {:source-roots ["dev" "resources" "src" "test"]}}

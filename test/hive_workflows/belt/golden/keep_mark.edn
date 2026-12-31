@@ -1,0 +1,3 @@
+{:dashed ["config" "branch.belt/x-y-z.hive-keep" "belt job x-y-z"],
+ :no-id ["config" "branch.belt/q.hive-keep" "belt job ?"],
+ :simple ["config" "branch.belt/card-1.hive-keep" "belt job card-1"]}
