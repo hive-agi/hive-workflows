@@ -1,5 +1,14 @@
 # hive-workflows
 
+<!-- hive-badges -->
+
+[![Clojars Project](https://img.shields.io/clojars/v/io.github.hive-agi/hive-workflows.svg)](https://clojars.org/io.github.hive-agi/hive-workflows)
+[![cljdoc](https://cljdoc.org/badge/io.github.hive-agi/hive-workflows)](https://cljdoc.org/d/io.github.hive-agi/hive-workflows/CURRENT)
+[![CI](https://github.com/hive-agi/hive-workflows/actions/workflows/staging-gate.yml/badge.svg)](https://github.com/hive-agi/hive-workflows/actions/workflows/staging-gate.yml)
+[![License: MIT + No Capture License 1.1](https://img.shields.io/badge/License-MITNC--1.1-blue.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
+<!-- /hive-badges -->
+
 Workflows as data for [hive-mcp](https://github.com/hive-agi/hive-mcp). A workflow is a
 tree of seven operations (`seq`, `par`, `gate`, `loop`, `let`, `call`, `pure`). You write
 the tree, or you state a goal and a planner writes it. An engine runs it, and any step can
